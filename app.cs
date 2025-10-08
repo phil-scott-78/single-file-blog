@@ -1,5 +1,5 @@
 #:sdk Microsoft.NET.Sdk.Web
-#:package MyLittleContentEngine.BlogSite@0.0.0-alpha.0.188
+#:package MyLittleContentEngine.BlogSite@0.0.0-alpha.0.189
 #:package Westwind.AspNetCore.LiveReload@0.5.2
 
 using MonorailCss;
