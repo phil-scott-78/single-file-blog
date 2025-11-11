@@ -1,10 +1,11 @@
 #:sdk Microsoft.NET.Sdk.Web
-#:package MyLittleContentEngine.BlogSite@0.0.0-alpha.0.189
+#:package MyLittleContentEngine.BlogSite@0.0.0-alpha.0.216
 #:package Westwind.AspNetCore.LiveReload@0.5.2
 
 using MonorailCss;
 using MonorailCss.Theme;
 using MyLittleContentEngine.BlogSite;
+using MyLittleContentEngine.MonorailCss;
 using Westwind.AspNetCore.LiveReload;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -20,8 +21,11 @@ builder.Services.AddBlogSite(_ => new BlogSiteOptions()
     SiteTitle = "Calvin's Code Prophecies",
     Description = "Where VB.NET meets the singularity: Discovering AI patterns hidden in WebForms since 2001",
     CanonicalBaseUrl = Environment.GetEnvironmentVariable("CanonicalBaseHref") ?? "https://calvins-code-prophecies.example.com",
-    PrimaryHue = 55,
-    BaseColorName = ColorNames.Neutral,
+    ColorScheme = new AlgorithmicColorScheme()
+    {
+        PrimaryHue = 55,
+        BaseColorName = ColorNames.Neutral
+    },            
     AdditionalRoutingAssemblies = [typeof(Program).Assembly],
     ContentRootPath = "Content",
     BlogContentPath = "Blog",
